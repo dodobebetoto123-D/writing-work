@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>인공지능(AI)의 작동 원리 — 심화 자료 모음</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f4ef;
+    --paper: #fdfcf9;
+    --ink: #1a1714;
+    --ink-muted: #5a5550;
+    --accent: #c0392b;
+    --accent-light: #f9e8e6;
+    --tag-정의: #1a5276;
+    --tag-예시: #1e8449;
+    --tag-비교: #6c3483;
+    --tag-대조: #7d6608;
+    --tag-분류: #0e6655;
+    --tag-구분: #1a5276;
+    --tag-분석: #922b21;
+    --tag-인과: #784212;
+    --border: #e0d8cc;
+    --btn-bg: #f1f3f5;
+    --btn-hover: #e9ecef;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--ink); font-family: 'Noto Sans KR', sans-serif; font-size: 15px; line-height: 1.9; padding: 40px 20px 80px; }
+  .page { max-width: 860px; margin: 0 auto; }
+  header { border-bottom: 2.5px solid var(--ink); padding-bottom: 24px; margin-bottom: 40px; text-align: center; }
+  h1 { font-family: 'Noto Serif KR', serif; font-size: 2.4rem; font-weight: 700; line-height: 1.3; margin-bottom: 8px; }
+  .subtitle { color: var(--ink-muted); font-size: 13.5px; }
+  .section { margin-bottom: 54px; }
+  .section-header { display: flex; align-items: baseline; gap: 14px; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1.5px solid var(--border); }
+  .section-num { font-family: 'Noto Serif KR', serif; font-size: 1.1rem; font-weight: 700; color: var(--accent); }
+  h2 { font-family: 'Noto Serif KR', serif; font-size: 1.4rem; font-weight: 700; }
+  .card { background: var(--paper); border: 1px solid var(--border); border-radius: 8px; padding: 26px 30px; margin-bottom: 20px; position: relative; box-shadow: 0 4px 6px rgba(0,0,0,0.02); }
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px; }
+  .card-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 10px; border-radius: 4px; color: #fff; text-transform: uppercase; }
+  .badge.정의 { background: var(--tag-정의); }
+  .badge.예시 { background: var(--tag-예시); }
+  .badge.비교 { background: var(--tag-비교); }
+  .badge.대조 { background: var(--tag-대조); }
+  .badge.분류 { background: var(--tag-분류); }
+  .badge.분석 { background: var(--tag-분석); }
+  .badge.인과 { background: var(--tag-인과); }
+  .source-btn { display: inline-flex; align-items: center; gap: 6px; background: var(--btn-bg); color: var(--ink-muted); text-decoration: none; font-size: 11px; font-weight: 500; padding: 5px 10px; border-radius: 4px; border: 1px solid #dee2e6; }
+  .content { color: var(--ink); font-size: 15px; line-height: 1.85; }
+  .content b { font-weight: 700; color: #000; }
+  .highlight { background: var(--accent-light); border-left: 4px solid var(--accent); padding: 15px 20px; border-radius: 0 6px 6px 0; margin-top: 18px; font-size: 14px; }
+  .compare-table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 14px; }
+  .compare-table th { background: #eee; padding: 10px; text-align: left; border: 1px solid var(--border); }
+  .compare-table td { padding: 10px; border: 1px solid var(--border); }
+  footer { margin-top: 80px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 12px; color: var(--ink-muted); text-align: center; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <h1>인공지능(AI)의 작동 원리와 사회적 영향</h1>
+    <p class="subtitle">개념 정의부터 딥러닝의 구조, 윤리적 쟁점까지 아우르는 통합 자료</p>
+  </header>
+
+  <div class="section">
+    <div class="section-header"><span class="section-num">01</span><h2>AI의 본질적 정의와 패러다임의 변화</h2></div>
+    <div class="card">
+      <div class="card-top">
+        <div class="card-meta"><span class="badge 정의">정의</span><span class="badge 비교">비교</span></div>
+        <a href="https://www.ibm.com/kr-ko/topics/artificial-intelligence" target="_blank" class="source-btn">원문 보기</a>
+      </div>
+      <div class="content">
+        <b>인공지능</b>이란 단순히 지능적인 기계를 만드는 것을 넘어, 인간의 <b>인지적 문제 해결 능력</b>(학습, 추론, 지각)을 시뮬레이션하는 기술이다. 과거의 '규칙 기반(Rule-based)' 시스템이 "A이면 B하라"는 인간의 명령어를 수행했다면, 현대 AI는 <b>'데이터 기반(Data-driven)'</b>으로 스스로 규칙을 찾아낸다는 점에서 혁명적이다. 
+      </div>
+      <div class="highlight">
+        전통적 프로그래밍과 AI의 <b>대조</b>: 전통적 방식은 '데이터+규칙=결과'이지만, 머신러닝은 '데이터+결과=규칙'을 도출하는 과정이다. (출처: Google Cloud 기술 블로그)
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="section-num">02</span><h2>기계는 어떻게 학습하는가 — 분류</h2></div>
+    <div class="card">
+      <div class="card-top">
+        <div class="card-meta"><span class="badge 분류">분류</span><span class="badge 예시">예시</span></div>
+        <a href="https://cloud.google.com/learn/what-is-machine-learning" target="_blank" class="source-btn">원문 보기</a>
+      </div>
+      <div class="content">
+        AI의 학습 방법은 데이터의 성격에 따라 크게 세 가지로 <b>분류</b>된다.
+        <br><br>
+        ① <b>지도 학습(Supervised Learning)</b>: 정답(Label)이 있는 데이터를 학습. 예: 스팸 메일 분류, 사진 속 사물 맞추기.<br>
+        ② <b>비지도 학습(Unsupervised Learning)</b>: 정답 없이 데이터의 패턴이나 구조를 스스로 파악. 예: 소비자 구매 패턴 그룹화(클러스터링).<br>
+        ③ <b>강화 학습(Reinforcement Learning)</b>: 행동에 따른 보상을 통해 최적의 전략을 학습. 예: 알파고(Go), 자율주행 자동차의 경로 선택.
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="section-num">03</span><h2>딥러닝: 인간의 뇌를 모방한 인공신경망 — 분석</h2></div>
+    <div class="card">
+      <div class="card-top">
+        <div class="card-meta"><span class="badge 분석">분석</span><span class="badge 인과">인과</span></div>
+        <a href="https://saige.ai/ko/blog/ml-vs-dl/" target="_blank" class="source-btn">원문 보기</a>
+      </div>
+      <div class="content">
+        딥러닝은 인간 뇌의 뉴런 구조를 모방한 <b>인공신경망(ANN)</b>을 핵심으로 한다. 수많은 '층(Layer)'으로 구성되어 있어 '깊다(Deep)'는 표현을 쓴다.
+        <br><br>
+        <b>작동 기제 분석:</b> 데이터가 입력층을 지나 은닉층(Hidden Layers)을 거치며 각 노드(뉴런)는 데이터의 특징을 <b>가중치(Weight)</b>로 계산한다. 이 과정에서 초기에는 오차가 크지만, <b>역전파(Backpropagation)</b> 알고리즘을 통해 오차를 줄이는 방향으로 가중치를 수정하며 점점 정확해진다. (출처: 삼성 SDS 기술 리포트)
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="section-num">04</span><h2>기술적 차이와 하드웨어의 관계 — 비교 &amp; 대조</h2></div>
+    <div class="card">
+      <div class="card-top">
+        <div class="card-meta"><span class="badge 비교">비교</span><span class="badge 인과">인과</span></div>
+        <a href="https://www.nvidia.com/ko-kr/deep-learning-ai/solutions/" target="_blank" class="source-btn">원문 보기</a>
+      </div>
+      <table class="compare-table">
+        <tr><th>구분</th><th>머신러닝 (ML)</th><th>딥러닝 (DL)</th></tr>
+        <tr><td>특징 추출</td><td>인간이 중요 지표를 선정</td><td>기계가 스스로 특징 발견</td></tr>
+        <tr><td>데이터 양</td><td>적은 양으로도 구동 가능</td><td>방대한 빅데이터 필수</td></tr>
+        <tr><td>하드웨어</td><td>CPU 위주의 저사양 가능</td><td>GPU(그래픽카드) 고사양 필수</td></tr>
+      </table>
+      <div class="highlight">
+        <b>인과 관계:</b> 딥러닝은 단순 반복 계산량이 엄청나기 때문에 병렬 처리에 최적화된 <b>GPU</b>의 발전이 곧 딥러닝 성능의 폭발적 향상으로 이어졌다. (출처: NVIDIA 기술 백서)
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="section-num">05</span><h2>생성형 AI(Generative AI)의 원리 — 예시</h2></div>
+    <div class="card">
+      <div class="card-top">
+        <div class="card-meta"><span class="badge 예시">예시</span><span class="badge 분석">분석</span></div>
+        <a href="https://openai.com/research/" target="_blank" class="source-btn">원문 보기</a>
+      </div>
+      <div class="content">
+        ChatGPT와 같은 <b>생성형 AI</b>는 다음에 올 단어를 확률적으로 예측하는 <b>LLM(대규모 언어 모델)</b>에 기반한다. 
+        <br><br>
+        <b>예시:</b> "나는 학교에..."라는 문장이 주어지면, AI는 학습된 방대한 데이터를 바탕으로 다음에 올 단어가 '간다(70%)', '갔다(20%)', '전화했다(5%)' 등을 계산하여 가장 적절한 답변을 생성한다. 이는 단순히 문장을 외우는 것이 아니라 문맥의 의미론적 관계를 이해하는 <b>트랜스포머(Transformer)</b> 구조 덕분이다.
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><span class="section-num">06</span><h2>AI의 그림자와 미래 과제 — 분석</h2></div>
+    <div class="card">
+      <div class="card-top">
+        <div class="card-meta"><span class="badge 분석">분석</span><span class="badge 인과">인과</span></div>
+        <a href="https://www.unesco.org/ko/artificial-intelligence/recommendation-ethics" target="_blank" class="source-btn">원문 보기</a>
+      </div>
+      <div class="content">
+        AI의 발전은 혁신적이지만 세 가지 주요 과제를 안고 있다.
+        <br><br>
+        ① <b>환각 현상(Hallucination)</b>: 사실이 아닌 정보를 그럴듯하게 답하는 문제.<br>
+        ② <b>블랙박스(Black Box)</b>: 내부 판단 과정을 인간이 완벽히 설명할 수 없는 불투명성.<br>
+        ③ <b>데이터 편향성</b>: 학습 데이터에 담긴 인간의 편견(인종, 성별 등)을 AI가 그대로 학습하여 재생산하는 결과 초래.
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  자료 출처: IBM · Google Cloud · NVIDIA · OpenAI · UNESCO · 삼성 SDS · SK하이닉스 뉴스룸 · 나무위키
+</footer>
+</body>
+</html>
